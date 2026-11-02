@@ -79,6 +79,7 @@ class qspi_driver extends uvm_driver #(seq_item);
 
             if(is_read) begin
                 drive_data(req);
+                is_read=0;
             end
             while(vif.qspi_drv_cb.spi_cs_n!=1'b1) @(vif.qspi_drv_cb);
         end
