@@ -56,6 +56,7 @@ class qspi_test extends uvm_test;
     ahb_read.start(env.ahb_active_agent.sequencer);
     
     phase.drop_objection(this);
+    #200;
   endtask
 
 endclass
