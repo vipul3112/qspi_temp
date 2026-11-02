@@ -9,7 +9,7 @@ class qspi_env extends uvm_env;
   qspi_agent  spi_passive_agent;
 
   scoreboard  scb;
-  subscriber  sub;
+  qspi_subscriber  sub;
 
   function new(string name = "qspi_env", uvm_component parent);
     super.new(name, parent);
@@ -26,7 +26,7 @@ class qspi_env extends uvm_env;
     spi_passive_agent = qspi_agent::type_id::create("spi_passive_agent", this);
 
     scb = scoreboard::type_id::create("scb", this);
-    sub = subscriber::type_id::create("sub", this);
+    sub = qspi_subscriber::type_id::create("sub", this);
   endfunction
 
   function void connect_phase(uvm_phase phase);
