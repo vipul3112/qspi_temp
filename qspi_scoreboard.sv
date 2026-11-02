@@ -83,6 +83,14 @@ class scoreboard extends uvm_scoreboard;
         if(ref_var.PSLVERR==1)
         begin
             ref_var.PSLVERR=0;
+            apb_engine_count=0;
+            apb_req_engine=0;
+            apb_opcode_count=0;
+            apb_address_count=0;
+            apb_mode_count=0;
+            apb_dummy_count=0;
+            apb_data_count=0;
+            apb_task_counter=0;
         end
         if(apb_ip.PSEL==1 && apb_ip.PENABLE==1 && apb_op.PREADY==1)
         begin
@@ -129,15 +137,15 @@ class scoreboard extends uvm_scoreboard;
                     32'd4:
                     begin
                         if(apb_ip.PSTRB==4'b0111)
-                            actual_control = ((apb_ip.PWDATA)&(apb_ip.PSTRB));
+                            actual_control = ((apb_ip.PWDATA)&({{8{apb_ip.PSTRB[3]}},{8{apb_ip.PSTRB[2]}},{8{apb_ip.PSTRB[1]}},{8{apb_ip.PSTRB[0]}}}));
                         else
                             ref_var.PSLVERR=1;
                     end
                     /////////opcode
                     32'd8:
                     begin
-                        if(apb_ip.PSTRB==4'b0101)
-                            actual_opcode = ((apb_ip.PWDATA)&(apb_ip.PSTRB));
+                        if(apb_ip.PSTRB==4'b0001)
+                            actual_opcode = ((apb_ip.PWDATA)&({{8{apb_ip.PSTRB[3]}},{8{apb_ip.PSTRB[2]}},{8{apb_ip.PSTRB[1]}},{8{apb_ip.PSTRB[0]}}}));
                         else
                             ref_var.PSLVERR=1;
                     end
@@ -145,7 +153,7 @@ class scoreboard extends uvm_scoreboard;
                     32'd12: 
                     begin
                         if(apb_ip.PSTRB==4'b1111)
-                            actual_address = ((apb_ip.PWDATA)&(apb_ip.PSTRB));
+                            actual_address = ((apb_ip.PWDATA)&({{8{apb_ip.PSTRB[3]}},{8{apb_ip.PSTRB[2]}},{8{apb_ip.PSTRB[1]}},{8{apb_ip.PSTRB[0]}}}));
                         else
                             ref_var.PSLVERR=1;
                     end
@@ -153,7 +161,7 @@ class scoreboard extends uvm_scoreboard;
                     32'd16: 
                     begin
                         if(apb_ip.PSTRB==4'b0001)
-                            actual_mode = ((apb_ip.PWDATA)&(apb_ip.PSTRB));
+                            actual_mode = ((apb_ip.PWDATA)&({{8{apb_ip.PSTRB[3]}},{8{apb_ip.PSTRB[2]}},{8{apb_ip.PSTRB[1]}},{8{apb_ip.PSTRB[0]}}}));
                         else
                             ref_var.PSLVERR=1;
                     end
@@ -161,7 +169,7 @@ class scoreboard extends uvm_scoreboard;
                     32'd20: 
                     begin
                         if(apb_ip.PSTRB==4'b0001)
-                            actual_dummy = ((apb_ip.PWDATA)&(apb_ip.PSTRB));
+                            actual_dummy = ((apb_ip.PWDATA)&({{8{apb_ip.PSTRB[3]}},{8{apb_ip.PSTRB[2]}},{8{apb_ip.PSTRB[1]}},{8{apb_ip.PSTRB[0]}}}));
                         else
                             ref_var.PSLVERR=1;
                     end
@@ -169,7 +177,7 @@ class scoreboard extends uvm_scoreboard;
                     32'd24: 
                     begin
                         if(apb_ip.PSTRB==4'b0001)
-                            actual_length = ((apb_ip.PWDATA)&(apb_ip.PSTRB));
+                            actual_length = ((apb_ip.PWDATA)&({{8{apb_ip.PSTRB[3]}},{8{apb_ip.PSTRB[2]}},{8{apb_ip.PSTRB[1]}},{8{apb_ip.PSTRB[0]}}}));
                         else
                             ref_var.PSLVERR=1;
                     end
