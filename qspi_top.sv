@@ -82,11 +82,6 @@ module top;
       vif.HADDR=0; 
       vif.HWDATA=0;     
       vif.xip_en=0;
-	  
-      repeat (5) @(posedge SCLK);
-      vif.PRESETn=1;
-      vif.HRESETn=1;
-      vif.SRESETn=1;
   end
 
   initial begin
