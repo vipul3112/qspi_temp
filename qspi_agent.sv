@@ -18,8 +18,6 @@ class qspi_agent extends uvm_agent;
     if (!uvm_config_db#(qspi_config)::get(this, "", "cfg", cfg))
       `uvm_fatal("qspi_agent", "Could not get cfg from config_db")
 
-    uvm_config_db#(virtual qspi_controller_if)::set(this, "*", "vif", cfg.vif);
-
     // active
     if (cfg.spi_act == UVM_ACTIVE) begin
       sequencer = qspi_sequencer    ::type_id::create("sequencer", this);
