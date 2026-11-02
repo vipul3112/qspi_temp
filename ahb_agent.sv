@@ -18,7 +18,6 @@ class ahb_agent extends uvm_agent;
     if (!uvm_config_db#(qspi_config)::get(this, "", "cfg", cfg))
       `uvm_fatal("AHB_AGENT", "Could not get cfg from config_db")
 
-    uvm_config_db#(virtual qspi_controller_if)::set(this, "*", "vif", cfg.vif);
 
     // active
     if (cfg.ahb_act == UVM_ACTIVE) begin
