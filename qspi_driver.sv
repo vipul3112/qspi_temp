@@ -8,6 +8,7 @@ class qspi_driver extends uvm_driver #(seq_item);
     bit is_read;
     bit xip_read;
     int lines, total_bytes, wait_clk;
+    bit [31:0] word;
     
     function new(string name="qspi_driver",uvm_component parent);
         super.new(name,parent);
