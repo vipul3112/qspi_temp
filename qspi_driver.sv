@@ -9,6 +9,7 @@ class qspi_driver extends uvm_driver #(seq_item);
     bit xip_read;
     int lines, total_bytes, wait_clk;
     bit [31:0] word;
+    int xip_sent;
     
     function new(string name="qspi_driver",uvm_component parent);
         super.new(name,parent);
@@ -86,8 +87,7 @@ class qspi_driver extends uvm_driver #(seq_item);
         end
     endtask
     virtual task drive_data(seq_item t);
-        int xip_sent=0;
-        bit[31:0] word;
+        xip_sent=0;
         
         if(wait_clk >0) 
             repeat(wait_clk) @(vif.qspi_drv_cb);
