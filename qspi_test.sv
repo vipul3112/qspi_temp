@@ -21,15 +21,20 @@ class qspi_test extends uvm_test;
       `uvm_fatal("TEST", "Could not get vif")
 
     uvm_config_db#(qspi_config)::set(this, "env.*", "cfg", cfg);
-
-    uvm_config_db#(uvm_active_passive_enum)::set(this, "env.apb_active_agent",  "is_active", cfg.apb_act);
-    uvm_config_db#(uvm_active_passive_enum)::set(this, "env.apb_passive_agent", "is_active", cfg.apb_pas);
+    cfg.apb_act = is_active;
+    cfg.apb_pas = is_passive;
+    cfg.ahb_act = is_active;
+    cfg.ahb_pas = is_passive;
+    cfg.spi_act = is_active;
+    cfg.spi_pas = is_passive;
+    // uvm_config_db#(uvm_active_passive_enum)::set(this, "env.apb_active_agent",  "is_active", cfg.apb_act);
+    // uvm_config_db#(uvm_active_passive_enum)::set(this, "env.apb_passive_agent", "is_active", cfg.apb_pas);
     
-    uvm_config_db#(uvm_active_passive_enum)::set(this, "env.ahb_active_agent",  "is_active", cfg.ahb_act);
-    uvm_config_db#(uvm_active_passive_enum)::set(this, "env.ahb_passive_agent", "is_active", cfg.ahb_pas);
+    // uvm_config_db#(uvm_active_passive_enum)::set(this, "env.ahb_active_agent",  "is_active", cfg.ahb_act);
+    // uvm_config_db#(uvm_active_passive_enum)::set(this, "env.ahb_passive_agent", "is_active", cfg.ahb_pas);
     
-    uvm_config_db#(uvm_active_passive_enum)::set(this, "env.spi_active_agent",  "is_active", cfg.spi_act);
-    uvm_config_db#(uvm_active_passive_enum)::set(this, "env.spi_passive_agent", "is_active", cfg.spi_pas);
+    // uvm_config_db#(uvm_active_passive_enum)::set(this, "env.spi_active_agent",  "is_active", cfg.spi_act);
+    // uvm_config_db#(uvm_active_passive_enum)::set(this, "env.spi_passive_agent", "is_active", cfg.spi_pas);
 
     env = qspi_env::type_id::create("env", this);
   endfunction
