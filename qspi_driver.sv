@@ -81,7 +81,6 @@ class qspi_driver extends uvm_driver #(seq_item);
                 drive_data(req);
             end
             while(vif.qspi_drv_cb.spi_cs_n!=1'b1) @(vif.qspi_drv_cb);
-            uvm_config_db#(bit)::set(null ,"*","apb_start",0);
         end
     endtask
     virtual task drive_data(seq_item t);
